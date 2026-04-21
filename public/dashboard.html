@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+<meta charset="UTF-8">
+<title>Instagram</title>
+
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Segoe UI', sans-serif;
+}
+
+body {
+  background: linear-gradient(45deg,#f09433,#e6683c,#dc2743,#cc2366,#bc1888);
+  color: white;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* NAV */
+.nav {
+  display: flex;
+  justify-content: space-between;
+  padding: 20px 40px;
+}
+
+.logo {
+  font-size: 22px;
+  font-weight: bold;
+}
+
+/* HERO */
+.hero {
+  text-align: center;
+  margin-top: 30px;
+}
+
+.hero h1 {
+  font-size: 38px;
+}
+
+/* STATS */
+.stats {
+  display: flex;
+  justify-content: center;
+  gap: 40px;
+  margin: 25px 0;
+}
+
+.stat h2 {
+  font-size: 26px;
+}
+
+/* COUNTER */
+#liveCounter {
+  text-align: center;
+  margin-bottom: 20px;
+}
+
+/* CARDS */
+.cards {
+  width: 90%;
+  max-width: 1000px;
+  margin: auto;
+  display: grid;
+  grid-template-columns: repeat(auto-fit,minmax(250px,1fr));
+  gap: 20px;
+}
+
+.card {
+  background: rgba(255,255,255,0.15);
+  backdrop-filter: blur(10px);
+  border-radius: 20px;
+  padding: 30px;
+  text-align: center;
+  cursor: pointer;
+  transition: 0.3s;
+  animation: float 3s ease-in-out infinite;
+}
+
+.card:hover {
+  transform: scale(1.07);
+}
+
+@keyframes float {
+  0% { transform: translateY(0); }
+  50% { transform: translateY(-10px); }
+  100% { transform: translateY(0); }
+}
+
+/* POPUP */
+.popup {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0,0,0,0.6);
+  display: none;
+  justify-content: center;
+  align-items: center;
+}
+
+.popup-box {
+  background: white;
+  color: black;
+  padding: 25px;
+  border-radius: 20px;
+  width: 320px;
+  text-align: center;
+}
+
+/* INPUT */
+input {
+  width: 100%;
+  padding: 10px;
+  margin-bottom: 10px;
+  border-radius: 10px;
+  border: 1px solid #ddd;
+}
+
+/* AMOUNT */
+.amount {
+  padding: 12px;
+  margin: 8px 0;
+  border-radius: 12px;
+  background: #cc2366;
+  color: white;
+  cursor: pointer;
+  transition: 0.3s;
+  position: relative;
+  overflow: hidden;
+}
+
+.amount:hover {
+  transform: scale(1.15);
+  box-shadow: 0 0 15px rgba(255,0,100,0.7);
+}
+
+.amount::before {
+  content: "";
+  position: absolute;
+  width: 200%;
+  height: 100%;
+  background: linear-gradient(120deg, transparent, rgba(255,255,255,0.5), transparent);
+  top: 0;
+  left: -100%;
+  transition: 0.5s;
+}
+
+.amount:hover::before {
+  left: 100%;
+}
+
+/* LOADER */
+.loader {
+  display: none;
+  margin: 40px auto;
+  width: 80%;
+  max-width: 400px;
+}
+
+.bar {
+  height: 20px;
+  width: 0%;
+  background: white;
+  border-radius: 20px;
+}
+
+.text {
+  text-align: center;
+  margin-top: 10px;
+}
+
+/* FOOTER */
+.footer {
+  margin-top: auto;
+  padding: 15px;
+  text-align: center;
+  background: rgba(0,0,0,0.25);
+  backdrop-filter: blur(15px);
+  border-top: 1px solid rgba(255,255,255,0.2);
+}
+
+.footer-logo {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 8px;
+  font-weight: bold;
+}
+
+.footer-logo img {
+  width: 20px;
+}
+</style>
+
+</head>
+<body>
+
+<div class="nav">
+  <div class="logo">Instagram</div>
+</div>
+
+<div class="hero">
+  <h1>🚀 Boost Your Instagram Now</h1>
+</div>
+
+<div class="stats">
+  <div class="stat"><h2>+1M</h2><p>Users</p></div>
+  <div class="stat"><h2>+10M</h2><p>Followers</p></div>
+  <div class="stat"><h2>99%</h2><p>Success</p></div>
+</div>
+
+<div id="liveCounter">
+🔥 Active Users: <span id="counter">1203</span>
+</div>
+
+<div class="cards">
+  <div class="card" onclick="openPopup('followers')">🔥 Followers</div>
+  <div class="card" onclick="openPopup('likes')">❤️ Likes</div>
+  <div class="card" onclick="openPopup('views')">👀 Views</div>
+</div>
+
+<!-- POPUP -->
+<div class="popup" id="popup">
+  <div class="popup-box">
+
+    <input id="linkInput" placeholder="حط لينك هنا" style="display:none">
+
+    <div class="amount" onclick="start(1000)">1000</div>
+    <div class="amount" onclick="start(5000)">5000</div>
+    <div class="amount" onclick="start(10000)">10000</div>
+
+    <div class="amount" onclick="closePopup()" style="background:#999">إلغاء</div>
+
+  </div>
+</div>
+
+
+
+<!-- LOADER -->
+<div class="loader" id="loader">
+  <div class="bar" id="bar"></div>
+  <div class="text" id="text">جاري التنفيذ...</div>
+</div>
+
+<!-- FOOTER -->
+<div class="footer">
+  <div class="footer-logo">
+    <img src="https://upload.wikimedia.org/wikipedia/commons/a/a5/Instagram_icon.png">
+    Instagram
+  </div>
+  <p>© 2026 جميع الحقوق محفوظة</p>
+</div>
+
+
+<audio id="clickSound" src="https://www.soundjay.com/buttons/sounds/button-16.mp3"></audio>
+
+<script>
+let currentType = "";
+
+/* COUNTER */
+setInterval(()=>{
+  let el = document.getElementById("counter");
+  let num = parseInt(el.innerText);
+  el.innerText = num + Math.floor(Math.random()*5);
+},2000);
+
+function openPopup(type){
+  document.getElementById("clickSound").play();
+
+  currentType = type;
+  document.getElementById("popup").style.display = "flex";
+
+  let input = document.getElementById("linkInput");
+
+  if(type === "likes" || type === "views"){
+    input.style.display = "block";
+  } else {
+    input.style.display = "none";
+  }
+}
+
+function closePopup(){
+  document.getElementById("popup").style.display = "none";
+}
+
+function start(amount){
+  let input = document.getElementById("linkInput").value;
+
+  if((currentType === "likes" || currentType === "views") && !input){
+    alert("حط اللينك 😒");
+    return;
+  }
+
+  alert("جارى التحقق من الحساب... 🔐");
+
+  setTimeout(()=>{
+    runSystem();
+  },1500);
+}
+
+function runSystem(){
+  closePopup();
+  document.getElementById("loader").style.display = "block";
+
+  let progress = 0;
+  let bar = document.getElementById("bar");
+  let text = document.getElementById("text");
+
+  let interval = setInterval(()=>{
+    progress += Math.random()*10;
+    bar.style.width = progress + "%";
+
+    text.innerText = "Processing... " + Math.floor(progress) + "%";
+
+    if(progress >= 100){
+      clearInterval(interval);
+      text.innerText = "Completed Successfully 🔥";
+    }
+
+  },300);
+}
+</script>
+
+</body>
+</html>
